@@ -1,45 +1,252 @@
 \section*{4. Proposition I --- Symmetry Closure Does Not Imply Critical-Line Membership}
 
 \begin{proposition}
-Invariance under complex conjugation and reflection across the critical line does not, by itself, imply that a nonempty subset of the critical strip
+Invariance under complex conjugation and reflection about the critical line
+does not, by itself, imply that a nonempty subset of the critical strip
 \[
-  S = \{s \in \mathbb{C} : 0 < \operatorname{Re}(s) < 1\}
+S = \{s \in \mathbb{C} : 0 < \operatorname{Re}(s) < 1\}
 \]
 is contained in the critical line
 \[
-  L = \left\{s \in \mathbb{C} : \operatorname{Re}(s) = \frac{1}{2}\right\}.
+L = \left\{s \in \mathbb{C} :
+\operatorname{Re}(s) = \frac{1}{2}\right\}.
 \]
 \end{proposition}
 
 \begin{proof}
-Define complex conjugation $\kappa(s) = \overline{s}$, point reflection about $\tfrac{1}{2}$ by $\tau(s) = 1 - s$, and reflection across the critical line $L$ by
+Define complex conjugation and point reflection about
+$\tfrac{1}{2}$ by
 \[
-  r = \kappa \circ \tau, \qquad \text{so that } r(s) = 1 - \overline{s}.
+\kappa(s) = \overline{s},
+\qquad
+\tau(s) = 1-s,
 \]
-Each map is an involution ($\kappa^2 = \tau^2 = \operatorname{id}$) and $\kappa$ commutes with $\tau$, so $r^2 = \operatorname{id}$ and the set
+and define reflection about the critical line $L$ by
 \[
-  G = \{\operatorname{id}, \kappa, \tau, r\} \cong V_4
+r = \kappa \circ \tau,
 \]
-forms the Klein four-group acting on $\mathbb{C}$ by evaluation. Because $\tau = \kappa \circ r$ and $r = \kappa \circ \tau$, the generating sets $\{\kappa, r\}$ and $\{\kappa, \tau\}$ generate the same group $G$; hence closure under $\{\kappa, r\}$ is equivalent to $G$-invariance.
+so that
+\[
+r(s) = 1-\overline{s}.
+\]
 
-Fix real parameters $\sigma, t$ with
+These transformations satisfy
 \[
-  0 < \sigma < 1, \qquad \sigma \neq \frac{1}{2}, \qquad t \neq 0,
+\kappa^2 = \tau^2 = I,
 \]
-and set $\rho_* = \sigma + it$. Its $G$-orbit is
+and
 \[
-  A_* = G \cdot \rho_*
-  = \{\rho_*, \overline{\rho_*}, 1 - \rho_*, 1 - \overline{\rho_*}\}
-  = \{\sigma + it,\, \sigma - it,\, (1-\sigma) - it,\, (1-\sigma) + it\}.
+\kappa \circ \tau
+=
+\tau \circ \kappa
+=
+r.
 \]
-The four elements are pairwise distinct: equality within $\{\sigma \pm it\}$ or within $\{(1-\sigma) \pm it\}$ forces $t = 0$, while equality across the two pairs forces $\sigma = 1 - \sigma$ (so $\sigma = \tfrac{1}{2}$), each contradicting the parameter choices. Thus $|A_*| = 4$ and $A_* \neq \varnothing$.
+Consequently,
+\[
+r^2 = I.
+\]
 
-Since $0 < \sigma < 1$ implies $0 < 1 - \sigma < 1$, every element of $A_*$ has real part $\sigma$ or $1 - \sigma$, so $A_* \subset S$. Moreover, for every $g \in G$, we have $gG = G$ and therefore
+Thus, the transformations generate the four-element symmetry group
 \[
-  g(A_*) = (gG) \cdot \rho_* = G \cdot \rho_* = A_*.
+G = \{I,\kappa,\tau,r\}
+\cong V_4,
 \]
-In particular, $A_*$ is invariant under $\kappa$, $\tau$, and $r$. Finally, since $\sigma \neq \tfrac{1}{2}$ implies $1 - \sigma \neq \tfrac{1}{2}$, no element of $A_*$ lies on $L$. Hence $A_* \cap L = \varnothing$, and because $A_*$ is nonempty, $A_* \not\subset L$.
+where $V_4$ denotes the Klein four-group.
+
+Moreover, since
+\[
+r = \kappa \circ \tau
+\qquad\text{and}\qquad
+\tau = \kappa \circ r,
+\]
+invariance of a set under $\{\kappa,r\}$ is equivalent to
+invariance under $\{\kappa,\tau\}$, and therefore equivalent
+to invariance under the entire group $G$.
+
+Choose real parameters satisfying
+\[
+0 < \sigma < 1,
+\qquad
+\sigma \ne \frac{1}{2},
+\qquad
+t \ne 0,
+\]
+and define
+\[
+\rho_* = \sigma + it.
+\]
+
+Now construct the orbit of $\rho_*$ under the action of $G$:
+\[
+\begin{aligned}
+A_*
+&= G \cdot \rho_*\\
+&= \left\{
+\rho_*,
+\overline{\rho_*},
+1-\rho_*,
+1-\overline{\rho_*}
+\right\}.
+\end{aligned}
+\]
+
+Equivalently,
+\[
+A_* =
+\left\{
+\sigma+it,\;
+\sigma-it,\;
+(1-\sigma)-it,\;
+(1-\sigma)+it
+\right\}.
+\]
+
+The four elements are pairwise distinct.
+
+Indeed, equality between two elements having the same real part
+would require either
+\[
+\sigma+it = \sigma-it
+\qquad\text{or}\qquad
+(1-\sigma)+it = (1-\sigma)-it,
+\]
+both of which imply $t=0$, contrary to the hypothesis.
+
+Similarly, equality between an element of
+$\{\sigma+it,\sigma-it\}$ and an element of
+$\{(1-\sigma)-it,(1-\sigma)+it\}$ would require
+\[
+\sigma = 1-\sigma,
+\]
+which implies
+\[
+\sigma = \frac{1}{2},
+\]
+also contrary to the hypothesis.
+
+Therefore,
+\[
+\boxed{|A_*|=4}
+\]
+and, in particular,
+\[
+\boxed{A_* \ne \varnothing.}
+\]
+
+Since
+\[
+0 < \sigma < 1,
+\]
+we also have
+\[
+0 < 1-\sigma < 1.
+\]
+
+The real part of every element of $A_*$ is therefore
+either $\sigma$ or $1-\sigma$, both of which lie strictly
+between $0$ and $1$. Hence,
+\[
+\boxed{A_* \subset S.}
+\]
+
+Next, we establish invariance under the entire symmetry group.
+
+For every $g \in G$, the group property gives
+\[
+gG = G.
+\]
+
+Consequently,
+\[
+\begin{aligned}
+g(A_*)
+&= g(G \cdot \rho_*)\\
+&= (gG) \cdot \rho_*\\
+&= G \cdot \rho_*\\
+&= A_*.
+\end{aligned}
+\]
+
+Thus,
+\[
+\boxed{
+g(A_*) = A_*
+\qquad \forall g \in G.
+}
+\]
+
+In particular,
+\[
+\boxed{
+\kappa(A_*) = A_*,
+\qquad
+\tau(A_*) = A_*,
+\qquad
+r(A_*) = A_*.
+}
+\]
+
+However, by the assumption
+\[
+\sigma \ne \frac{1}{2},
+\]
+we also have
+\[
+1-\sigma \ne \frac{1}{2}.
+\]
+
+Since every element of $A_*$ has real part equal to either
+$\sigma$ or $1-\sigma$, no element of $A_*$ belongs to
+the critical line $L$.
+
+Therefore,
+\[
+\boxed{A_* \cap L = \varnothing.}
+\]
+
+Since $A_*$ is nonempty, it follows in particular that
+\[
+\boxed{A_* \not\subset L.}
+\]
+
+We have therefore constructed a nonempty subset of the
+critical strip that is invariant under complex conjugation,
+point reflection about $\tfrac{1}{2}$, and reflection about
+the critical line, yet has no elements on the critical line.
+
+This proves that symmetry invariance alone does not imply
+critical-line membership.
+
+\[
+\boxed{
+\text{Symmetry Invariance}
+\not\Rightarrow
+\text{Critical-Line Membership}.
+}
+\]
 \end{proof}
 
-\paragraph{Scope.}
-The set $A_*$ is a purely set-theoretic, $G$-invariant four-element subset of $S$ disjoint from $L$. This construction does not assert that any element of $A_*$ is a zero of the Riemann zeta function, nor does it prove the existence of off-line zeros or refute the Riemann Hypothesis. Any proof of critical-line membership for zeros must therefore use analytic or zero-defining properties beyond symmetry invariance alone.
+\noindent\textbf{Scope of the Proposition.}
+
+The constructed set $A_*$ is a nonempty, four-element,
+$G$-invariant subset of the critical strip.
+
+The construction is purely set-theoretic and does not assert
+that any element of $A_*$ is a zero of the Riemann zeta function.
+
+In particular, this proposition does not establish the
+existence of zeros of the Riemann zeta function outside
+the critical line, nor does it disprove the Riemann Hypothesis.
+
+Its conclusion is restricted to the following logical limitation:
+
+\begin{quote}
+\textbf{Symmetry invariance, considered independently of the
+zero-defining condition, is insufficient to establish
+critical-line membership.}
+\end{quote}
+
+Any argument seeking to establish critical-line membership
+for zeros of the Riemann zeta function must therefore employ
+additional mathematical conditions beyond symmetry invariance alone.
