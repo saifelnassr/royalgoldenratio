@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CORE 198 — Symmetry Study Guide</title>
+  <meta name="author" content="Abdul-Aziz Saif AlNassr">
+  <style>
+    :root {
+      --navy: #193c70;
+      --blue: #315f9e;
+      --blue-2: #487bb8;
+      --ink: #19243a;
+      --soft-blue: #edf4fb;
+      --line: #9db3ca;
+      --slate: #566d88;
+      --green: #1b6f3a;
+      --orange: #c47412;
+      --paper: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #eef2f6;
+      font-family: Georgia, "Times New Roman", serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: min(1400px, calc(100% - 24px));
+      margin: 12px auto;
+      background: var(--paper);
+      border: 1px solid #cbd4df;
+      box-shadow: 0 12px 35px rgba(27, 48, 78, .12);
+      overflow: hidden;
+    }
+
+    .title-band {
+      min-height: 92px;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      color: white;
+      background: var(--navy);
+      border-bottom: 9px solid #c9d6e5;
+    }
+
+    .title-band h1 {
+      margin: 0;
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 1px rgba(0,0,0,.25);
+    }
+
+    .title-band p {
+      margin: 8px 0 0;
+      font-size: 20px;
+    }
+
+    .workflow-title {
+      margin: 0;
+      padding: 11px 20px 12px;
+      text-align: center;
+      border: 1px solid #b4c3d3;
+      border-top: 0;
+      border-radius: 0 0 12px 12px;
+      font-size: 29px;
+    }
+
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: 230px minmax(520px, 1fr) 250px;
+      gap: 28px;
+      align-items: start;
+      padding: 28px 22px 22px;
+    }
+
+    .panel {
+      border: 1.5px solid #557fae;
+      border-radius: 13px;
+      background: white;
+      overflow: hidden;
+    }
+
+    .panel-title {
+      margin: 0;
+      padding: 7px 12px;
+      color: white;
+      background: var(--blue);
+      font-size: 20px;
+      text-align: center;
+      border-bottom: 1px solid #ccd7e4;
+    }
+
+    .side-panel { align-self: start; }
+    .side-panel.left { margin-top: 8px; }
+    .side-panel.right { margin-top: 8px; }
+
+    .side-list {
+      list-style: none;
+      margin: 0;
+      padding: 14px 13px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .side-list li {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .side-list strong {
+      display: block;
+      font-size: 16px;
+      line-height: 1.05;
+    }
+
+    .side-list small {
+      display: block;
+      margin-top: 3px;
+      font-size: 13px;
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .main-flow {
+      position: relative;
+      display: grid;
+      gap: 17px;
+    }
+
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      min-height: 118px;
+      border: 1.5px solid #557fae;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 3px 8px rgba(40, 69, 105, .08);
+    }
+
+    .step-number {
+      display: grid;
+      place-items: center;
+      margin: 0;
+      color: white;
+      background: var(--blue);
+      border-radius: 10px 0 0 10px;
+      font-size: 31px;
+      font-weight: bold;
+    }
+
+    .step-body { position: relative; }
+
+    .step-heading {
+      height: 43px;
+      display: flex;
+      align-items: center;
+      margin: 0;
+      padding: 7px 10px 7px 20px;
+      color: white;
+      background: var(--blue);
+      border-radius: 0 10px 0 0;
+      font-size: 21px;
+    }
+
+    .step-heading .step-icon {
+      position: absolute;
+      left: 18px;
+      bottom: -24px;
+      width: 70px;
+      height: 70px;
+      display: grid;
+      place-items: end center;
+      padding: 8px;
+      color: #1d4f86;
+      background: #edf4fb;
+      border: 1.5px solid #557fae;
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+    .step-heading .step-icon .icon { width: 46px; height: 46px; }
+
+    .step ul {
+      margin: 0 0 0 70px;
+      padding: 10px 18px 10px 54px;
+      font-size: 15px;
+      line-height: 1.22;
+    }
+
+    .step ul li + li { margin-top: 3px; }
+
+    .step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      left: 31px;
+      bottom: -20px;
+      width: 0;
+      height: 0;
+      border-left: 11px solid transparent;
+      border-right: 11px solid transparent;
+      border-top: 13px solid #244f82;
+    }
+
+    .proof-panel {
+      grid-column: 1 / -1;
+      margin: 4px 0 0;
+      border: 1.5px solid #557fae;
+      border-radius: 13px;
+      overflow: hidden;
+    }
+
+    .proof-panel h2 {
+      margin: 0;
+      padding: 9px 16px;
+      color: white;
+      background: var(--navy);
+      font-size: 23px;
+    }
+
+    .proof-content {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 24px;
+      padding: 18px 20px;
+      background: #fbfdff;
+    }
+
+    .proof-content h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    .proof-content p,
+    .proof-content li {
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .proof-content ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .formula {
+      display: block;
+      margin: 8px 0;
+      padding: 9px 10px;
+      border-left: 4px solid #9cb7d4;
+      background: var(--soft-blue);
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+    }
+
+    .proof-result {
+      margin-top: 12px;
+      padding: 10px;
+      color: #8a3d1d;
+      background: #fff5ed;
+      border: 1px solid #dfad80;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .verification {
+      display: grid;
+      gap: 11px;
+      padding: 13px;
+    }
+
+    .check {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 9px;
+      align-items: start;
+    }
+
+    .check .check-mark {
+      color: var(--green);
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .check strong {
+      display: block;
+      font-size: 16px;
+    }
+
+    .check small {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+      line-height: 1.15;
+    }
+
+    .boundaries {
+      margin-top: 0;
+      border-color: #a98b67;
+    }
+
+    .boundaries .panel-title {
+      background: #5d4c65;
+      border: 0;
+    }
+
+    .warnings {
+      list-style: none;
+      margin: 0;
+      padding: 14px 12px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .warnings li {
+      display: grid;
+      grid-template-columns: 25px 1fr;
+      gap: 7px;
+      font-size: 13px;
+      line-height: 1.12;
+    }
+
+    .warning-icon {
+      color: var(--orange);
+      font-size: 21px;
+    }
+
+    .outputs {
+      border-top: 1px solid #9db3ca;
+    }
+
+    .outputs h2 {
+      margin: 0;
+      padding: 8px;
+      color: white;
+      background: var(--navy);
+      text-align: center;
+      font-size: 24px;
+    }
+
+    .output-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding: 18px 20px 20px;
+    }
+
+    .output-card {
+      min-height: 112px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border: 1.5px solid #9db3ca;
+      border-radius: 12px;
+      background: #fff;
+      padding: 10px;
+    }
+
+    .output-card strong {
+      display: block;
+      font-size: 16px;
+      line-height: 1.12;
+    }
+
+    .author {
+      text-align: right;
+      padding: 0 22px 14px;
+      color: #66758a;
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .workflow-grid {
+        grid-template-columns: 1fr;
+      }
+      .side-panel.left,
+      .side-panel.right {
+        margin: 0;
+      }
+      .side-list {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .warnings {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .proof-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: 100%;
+        margin: 0;
+        border: 0;
+      }
+      .title-band h1 { font-size: 29px; }
+      .title-band p { font-size: 16px; }
+      .workflow-title { font-size: 24px; }
+      .workflow-grid { padding: 18px 10px; gap: 16px; }
+      .side-list { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 48px 1fr; }
+      .step-number { font-size: 25px; }
+      .step-heading { font-size: 18px; padding-left: 12px; }
+      .step ul {
+        margin-left: 0;
+        padding: 10px 12px 10px 56px;
+        font-size: 14px;
+      }
+      .step-heading .step-icon {
+        left: 5px;
+        width: 58px;
+        height: 58px;
+      }
+      .step-heading .step-icon .icon { width: 38px; height: 38px; }
+      .step:not(:last-child)::after { left: 23px; }
+      .output-grid { grid-template-columns: 1fr 1fr; }
+      .warnings { grid-template-columns: 1fr; }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      body { background: white; }
+      .page {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+      }
+      .workflow-grid {
+        grid-template-columns: 170px minmax(0, 1fr) 188px;
+        gap: 14px;
+        padding: 16px 10px 12px;
+      }
+      .title-band {
+        min-height: 66px;
+      }
+      .title-band h1 { font-size: 27px; }
+      .title-band p { font-size: 14px; }
+      .workflow-title { font-size: 21px; padding: 7px; }
+      .panel-title { font-size: 14px; }
+      .side-list { gap: 9px; padding: 8px; }
+      .side-list li { grid-template-columns: 32px 1fr; gap: 6px; }
+      .side-list strong { font-size: 12px; }
+      .side-list small { font-size: 10px; }
+      .icon { width: 31px; height: 31px; }
+      .main-flow { gap: 8px; }
+      .step { grid-template-columns: 46px 1fr; min-height: 78px; }
+      .step-number { font-size: 22px; }
+      .step-heading { height: 31px; font-size: 15px; padding: 4px 8px 4px 14px; }
+      .step-heading .step-icon { left: 9px; bottom: -17px; width: 48px; height: 48px; }
+      .step-heading .step-icon .icon { width: 32px; height: 32px; }
+      .step ul { font-size: 10.5px; margin-left: 38px; padding: 7px 8px 5px 28px; }
+      .step:not(:last-child)::after { left: 23px; bottom: -13px; border-left-width: 8px; border-right-width: 8px; border-top-width: 9px; }
+      .verification { gap: 5px; padding: 7px; }
+      .check { grid-template-columns: 27px 1fr; }
+      .check .check-mark { font-size: 20px; }
+      .check strong { font-size: 11px; }
+      .check small { font-size: 9.5px; }
+      .warnings { gap: 6px; padding: 8px; }
+      .warnings li { grid-template-columns: 18px 1fr; font-size: 9.5px; }
+      .warning-icon { font-size: 15px; }
+      .proof-panel h2 { font-size: 16px; padding: 6px 10px; }
+      .proof-content { gap: 12px; padding: 8px 10px; }
+      .proof-content h3 { font-size: 12px; }
+      .proof-content p,
+      .proof-content li { font-size: 10.5px; }
+      .formula { font-size: 12px; margin: 4px 0; padding: 5px; }
+      .proof-result { font-size: 12px; margin-top: 6px; padding: 6px; }
+      .outputs h2 { font-size: 16px; padding: 5px; }
+      .output-grid { gap: 8px; padding: 8px 10px 10px; }
+      .output-card { min-height: 76px; }
+      .output-card strong { font-size: 11px; }
+      .output-card .icon { width: 34px; height: 34px; }
+      .author { padding: 0 10px 6px; font-size: 8.5px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="title-band">
+      <h1>CORE 198 SYMMETRY</h1>
+      <p>Algebraic Invariance, Antisymmetric Reversal, and Geometric Closure</p>
+    </header>
+
+    <h2 class="workflow-title">Research Workflow</h2>
+
+    <section class="workflow-grid" aria-label="Core 198 research workflow">
+      <aside class="panel side-panel left">
+        <h2 class="panel-title">Inputs</h2>
+        <ul class="side-list">
+          <li>
+            <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 11c-5-4-12-4-18-1v26c6-3 13-3 18 1 5-4 12-4 18-1V10c-6-3-13-3-18 1zm0 0v26"/></svg>
+            <span><strong>Mathematical Background</strong><small>(Literature)</small></span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/><circle cx="24" cy="24" r="3"/></svg>
+            <span><strong>Problem Formulation</strong><small>(Reversal, Concatenation, Symmetry)</small></span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 39c8-2 12-10 15-20 2-7 7-11 12-11M12 39c5-16 11-24 27-31M20 39c3-8 8-13 13-18"/></svg>
+            <span><strong>Parameters</strong><small>(β ≥ 2, m, a)</small></span>
+          </li>
+        </ul>
+      </aside>
+
+      <div class="main-flow">
+        <article class="step">
+          <div class="step-number">1</div>
+          <div class="step-body">
+            <h2 class="step-heading">Formalization
+              <span class="step-icon"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 11c-5-4-12-4-18-1v26c6-3 13-3 18 1 5-4 12-4 18-1V10c-6-3-13-3-18 1zm0 0v26"/></svg></span>
+            </h2>
+            <ul>
+              <li>Define the positional system and domain</li>
+              <li>Introduce forward and reversed concatenations</li>
+              <li>Specify assumptions and admissible ranges</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-number">2</div>
+          <div class="step-body">
+            <h2 class="step-heading">Algebraic Derivation
+              <span class="step-icon"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 10l14 14L10 38M17 38h20"/></svg></span>
+            </h2>
+            <ul>
+              <li>Derive the reversal difference Δ(a)</li>
+              <li>Prove independence from the initial value</li>
+              <li>Obtain the closed-form expression</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-number">3</div>
+          <div class="step-body">
+            <h2 class="step-heading">Structural Analysis
+              <span class="step-icon"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 24h34M14 17l-7 7 7 7M34 17l7 7-7 7"/></svg></span>
+            </h2>
+            <ul>
+              <li>Establish coefficient antisymmetry</li>
+              <li>Specify central cancellation (odd m)</li>
+              <li>Formulate the antipalindromic polynomial</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-number">4</div>
+          <div class="step-body">
+            <h2 class="step-heading">Recurrence &amp; Generating Function
+              <span class="step-icon"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38V25h7v13zm12 0V17h7v21zm12 0V8h7v30zm-24 4h38"/></svg></span>
+            </h2>
+            <ul>
+              <li>Analyze the affine recurrence X<sub>n+1</sub> = λX<sub>n</sub> + μ</li>
+              <li>Determine the fixed point and closed form</li>
+              <li>Obtain the rational generating function F(z)</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-number">5</div>
+          <div class="step-body">
+            <h2 class="step-heading">Geometric Representation
+              <span class="step-icon"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 8v16h16M24 24l10 10"/></svg></span>
+            </h2>
+            <ul>
+              <li>Model cyclic closure via modular arithmetic</li>
+              <li>Map to the unit circle Φ(x) = e<sup>2πix/B</sup></li>
+              <li>Analyze the geometric implications and bounds</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-number">6</div>
+          <div class="step-body">
+            <h2 class="step-heading">Verification &amp; Synthesis
+              <span class="step-icon"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M15 24l6 6 12-14"/></svg></span>
+            </h2>
+            <ul>
+              <li>Validate theorems and boundary cases</li>
+              <li>Distinguish proven results from hypotheses</li>
+              <li>Integrate algebraic and geometric perspectives</li>
+            </ul>
+          </div>
+        </article>
+
+        <section class="proof-panel" aria-labelledby="proof-title">
+          <h2 id="proof-title">Clear Proof — Proposition I</h2>
+          <div class="proof-content">
+            <div>
+              <h3>Claim</h3>
+              <p>Symmetry invariance does not, by itself, imply that a nonempty subset of the critical strip is contained in the critical line.</p>
+              <span class="formula">κ(s) = s̄ &nbsp;&nbsp; τ(s) = 1 − s &nbsp;&nbsp; r(s) = κ ∘ τ(s) = 1 − s̄</span>
+              <ol>
+                <li>Choose 0 &lt; σ &lt; 1, σ ≠ 1/2, and t ≠ 0.</li>
+                <li>Form the four-point orbit
+                  <span class="formula">A<sub>*</sub> = {σ+it, σ−it, (1−σ)−it, (1−σ)+it}</span>
+                </li>
+                <li>The four elements are pairwise distinct because t ≠ 0 and σ ≠ 1 − σ.</li>
+                <li>For every g in G = {I, κ, τ, r}, the group property gives gG = G, hence g(A<sub>*</sub>) = A<sub>*</sub>.</li>
+              </ol>
+            </div>
+            <div>
+              <h3>Conclusion</h3>
+              <p>Every element of A<sub>*</sub> has real part σ or 1−σ, so A<sub>*</sub> lies in the critical strip and has no element on Re(s) = 1/2.</p>
+              <span class="formula">A<sub>*</sub> ⊂ S, &nbsp; A<sub>*</sub> ≠ ∅, &nbsp; A<sub>*</sub> ∩ L = ∅</span>
+              <p><strong>Thus:</strong> A<sub>*</sub> is invariant under conjugation, reflection, and the composed reflection, yet it is entirely off the critical line.</p>
+              <div class="proof-result">Symmetry Invariance ⇏ Critical-Line Membership</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <section class="panel side-panel right" aria-label="Verification framework">
+          <h2 class="panel-title">Verification Framework</h2>
+          <div class="verification">
+            <div class="check">
+              <span class="check-mark">✓</span>
+              <span><strong>Level I<br>Definition Check</strong><small>Consistency of objects, domains, and operations</small></span>
+            </div>
+            <div class="check">
+              <span class="check-mark">∑</span>
+              <span><strong>Level II<br>Algebraic Proof</strong><small>Derivation of identities and explicit formulas</small></span>
+            </div>
+            <div class="check">
+              <span class="check-mark">◇</span>
+              <span><strong>Level III<br>Boundary Cases</strong><small>Examination of admissible limits (e.g., minimal m, maximal a)</small></span>
+            </div>
+            <div class="check">
+              <span class="check-mark">↔</span>
+              <span><strong>Level IV<br>Structural Check</strong><small>Validation of mappings and preservation of relations</small></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel boundaries" aria-label="Scope and boundaries">
+          <h2 class="panel-title">Scope &amp; Boundaries</h2>
+          <ul class="warnings">
+            <li><span class="warning-icon">△</span><span>Results hold under the stated assumptions.</span></li>
+            <li><span class="warning-icon">△</span><span>Geometric representation is model-dependent.</span></li>
+            <li><span class="warning-icon">△</span><span>Cyclic closure does not imply zeros of the zeta function.</span></li>
+            <li><span class="warning-icon">△</span><span>Generalization beyond the defined domain requires additional proof.</span></li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="outputs" aria-labelledby="outputs-title">
+      <h2 id="outputs-title">Outputs</h2>
+      <div class="output-grid">
+        <article class="output-card">
+          <span><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="7" width="30" height="34" rx="2"/><path d="M15 15h18M15 22h18M15 29h11"/></svg><strong>Theorems<br>(with proofs)</strong></span>
+        </article>
+        <article class="output-card">
+          <span><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 38V8M7 38h34M10 34c8-18 17-21 27-20"/></svg><strong>Closed-form relations<br>and generating function</strong></span>
+        </article>
+        <article class="output-card">
+          <span><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 7l15 26H9z"/></svg><strong>Geometric model<br>and cyclic closure</strong></span>
+        </article>
+        <article class="output-card">
+          <span><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16l17-8 17 8-17 8zM7 24l17 8 17-8M7 32l17 8 17-8"/></svg><strong>Assumptions, hypotheses,<br>and limitations</strong></span>
+        </article>
+      </div>
+      <p class="author">Original research by Abdul-Aziz Saif AlNassr</p>
+    </section>
+  </main>
+</body>
+</html>
