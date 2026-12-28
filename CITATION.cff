@@ -1,0 +1,56 @@
+# Citation File Format (CFF) 1.2.0 metadata for GitHub and Zenodo
+# Before publishing a Release, align `version` with the GitHub tag (e.g. v1.0.0 -> "1.0.0")
+# and confirm `license` matches the repository LICENSE file.
+# Leave the DOI field omitted until Zenodo mints the release DOI.
+
+cff-version: 1.2.0
+message: "If you use this repository or the CORE198_EulerLine_99_83_61.lean Lean 4 module, please cite it using the metadata in this file."
+type: software
+title: "royalgoldenratio: CORE 198 Formalization and Geometric Documentation"
+abstract: "Open-science repository hosting the CORE198_EulerLine_99_83_61.lean Lean 4 module and reproducible geometric documentation for the 99-83-61 triangle Euler line model. Public metadata omits private internal derivations and makes no unverified build or theorem-count claims. Free for all sciences forever."
+version: "1.0.0"
+date-released: 2026-12-28
+license: MIT
+repository-code: "https://github.com/saifelnassr/royalgoldenratio"
+url: "https://github.com/saifelnassr/royalgoldenratio"
+authors:
+  - given-names: "Abdulaziz"
+    family-names: "Saifelnassr"
+    alias: "Abdul-Aziz Saif AlNassr"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0008-8701-5198"
+keywords:
+  - "CORE 198"
+  - "CORE198_EulerLine_99_83_61"
+  - "Euler line"
+  - "99-83-61 triangle"
+  - "Lean 4"
+  - "formalization"
+  - "proportional geometry"
+  - "applied mathematics"
+  - "open science"
+preferred-citation:
+  type: software-code
+  title: "CORE198_EulerLine_99_83_61.lean: Lean 4 Module for the 99-83-61 Triangle Euler Line"
+  filename: "CORE198_EulerLine_99_83_61.lean"
+  version: "1.0.0"
+  date-released: 2026-12-28
+  license: MIT
+  repository-code: "https://github.com/saifelnassr/royalgoldenratio"
+  url: "https://github.com/saifelnassr/royalgoldenratio"
+  languages:
+    - "en"
+  authors:
+    - given-names: "Abdulaziz"
+      family-names: "Saifelnassr"
+      alias: "Abdul-Aziz Saif AlNassr"
+      affiliation: "Independent Researcher"
+      orcid: "https://orcid.org/0009-0008-8701-5198"
+  abstract: "Lean 4 source module formalizing structural geometric elements of the 99-83-61 triangle Euler line within the CORE 198 open-science repository. Dedicated free for all sciences forever."
+  keywords:
+    - "CORE 198"
+    - "Euler line"
+    - "99-83-61 triangle"
+    - "Lean 4"
+    - "proportional geometry"
+  notes: "Public citation record aligned with repository release metadata. Independent Lean 4 compilation verification is required before reporting formal build outcomes or theorem counts."
