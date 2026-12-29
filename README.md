@@ -32,6 +32,7 @@ The repository contains a directly buildable Lean 4 project:
 lakefile.lean
 lean-toolchain
 Core198/GapTheorem.lean
+Core198/ZetaCounterZero.lean
 ```
 
 Build it locally with [`elan`](https://github.com/leanprover/elan):

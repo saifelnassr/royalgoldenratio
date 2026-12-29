@@ -6,4 +6,4 @@ package «core198» where
 
 @[default_target]
 lean_lib «Core198» where
-  roots := #[`Core198.GapTheorem]
+  roots := #[`Core198.GapTheorem, `Core198.ZetaCounterZero]
