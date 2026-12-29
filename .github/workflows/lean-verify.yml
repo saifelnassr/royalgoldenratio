@@ -5,7 +5,6 @@ on:
     branches: [ CORE-198 ]
   pull_request:
     branches: [ CORE-198 ]
-  workflow_dispatch:
 
 jobs:
   build:
@@ -17,4 +16,4 @@ jobs:
       - name: Install elan & Lean 4
         uses: leanprover/lean-action@v1
         with:
-          build: true
+          lake-build: true
