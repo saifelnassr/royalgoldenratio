@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{proposition}{Proposition}
+
+\title{Symmetry Orbits of Zeta Zeros and the Limits of Symmetry-Based Inference}
+\author{Abdul-Aziz Saif AlNassr}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The non-trivial zeros of the Riemann zeta function are constrained by complex
+conjugation and the functional equation. These symmetries generate
+four-element orbits for zeros off the critical line, subject to the usual
+non-degeneracy conditions. We show that invariance under this symmetry group,
+considered in isolation, does not imply critical-line membership. The
+countermodel is an abstract orbit, not a set of zeta zeros. Accordingly, the
+result neither asserts the existence of an off-line zero nor proves or
+disproves the Riemann Hypothesis. We distinguish this elementary group-action
+observation from analytic criteria, such as Weil's positivity criterion,
+whose hypotheses encode substantially more information.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Riemann zeta function; Riemann Hypothesis; critical
+strip; zero symmetries; group action; formalization.
+
+\section{Introduction}
+
+Let $\zeta(s)$ denote the Riemann zeta function and let
+\[
+  S = \{s\in\mathbb{C}:0<\operatorname{Re}(s)<1\},\qquad
+  L = \{s\in\mathbb{C}:\operatorname{Re}(s)=1/2\}.
+\]
+Since Riemann's foundational memoir \cite{Riemann1859}, the functional
+equation and conjugation symmetry have been central to the study of the
+non-trivial zeros in $S$; standard accounts are given by Edwards and
+Titchmarsh \cite{Edwards1974,Titchmarsh1986}. In particular, a zero away from $L$ and
+with nonzero imaginary part is accompanied by its reflected and conjugate
+points. This observation is sometimes described as a quartet or tetrad of
+zeros.
+
+The question addressed here is narrower than the Riemann Hypothesis (RH): does
+invariance under these transformations, without using the analytic
+zero-defining condition, force membership in $L$? The answer is no. We give
+an explicit finite orbit demonstrating this logical limitation. The
+construction is not an assertion about the zero set of $\zeta$.
+
+\section{The symmetry group}
+
+Define maps on $\mathbb{C}$ by
+\[
+  \kappa(s)=\overline{s},\qquad
+  \tau(s)=1-s,\qquad
+  r(s)=1-\overline{s}.
+\]
+They satisfy $\kappa^2=\tau^2=r^2=I$ and commute pairwise, with
+$r=\kappa\circ\tau$. Hence they generate the Klein four-group
+\[
+  G=\{I,\kappa,\tau,r\}\cong V_4.
+\]
+For a non-trivial zero $\rho$ of $\zeta$, the standard symmetries imply that
+the corresponding orbit points are also zeros, counted with multiplicity
+\cite{Titchmarsh1986}. The group action alone, however, is a statement about
+the geometry of an orbit; it does not supply the analytic predicate
+$\zeta(\rho)=0$.
+
+\section{An orbit outside the critical line}
+
+\begin{proposition}
+Choose real numbers $\sigma,t$ with
+$0<\sigma<1$, $\sigma\ne\tfrac12$, and $t\ne0$. The orbit
+\[
+  A_{\sigma,t}
+  =\{\sigma+it,\ \sigma-it,\ (1-\sigma)-it,\ (1-\sigma)+it\}
+\]
+is a nonempty, $G$-invariant subset of $S$ disjoint from $L$.
+\end{proposition}
+
+\begin{proof}
+The displayed set is the orbit of $\sigma+it$ under $G$. Since
+$0<\sigma<1$, also $0<1-\sigma<1$, so all four points lie in $S$.
+The conditions $t\ne0$ and $\sigma\ne\tfrac12$ ensure that the four points
+are pairwise distinct. Each point has real part either $\sigma$ or
+$1-\sigma$, neither of which is $\tfrac12$. Thus $A_{\sigma,t}\cap L$ is
+empty. An orbit under a group action is invariant under that group, proving
+the claim.
+\end{proof}
+
+\section{Interpretation and relation to analytic criteria}
+
+The proposition establishes only
+\[
+  \text{invariance under }G\ \not\Rightarrow\ \text{containment in }L
+\]
+for arbitrary subsets of the strip. It does not establish that
+$A_{\sigma,t}$ contains a zeta zero. In particular, it is not a
+counterexample to RH, whose assertion concerns the zeros of a specific
+meromorphic function.
+
+This limitation should be distinguished from criteria that incorporate
+additional analytic or arithmetic structure. Weil's positivity criterion,
+for example, is an RH-equivalent condition formulated through an explicit
+formula \cite{Weil1952}; Li's criterion gives a distinct positivity
+characterization \cite{Li1997}. Neither criterion follows from finite-orbit
+invariance alone. A formalization of either requires precise definitions of
+the admissible test functions, sums, and convergence conditions; no such
+formalization is claimed here.
+
+\section{Formalization scope}
+
+The accompanying Lean 4 files define rational-coordinate points and the
+conjugation and reflection maps. They do not model $\mathbb{C}$, define
+$\zeta$, encode its functional equation, prove that any point is a zero, or
+formalize the proposition above as a theorem about zeta zeros. The formal
+development is therefore a data model for the transformations, not a
+formal proof of RH or of an RH-equivalent criterion.
+
+\section{Conclusion}
+
+The symmetry group explains why an off-line non-trivial zero, if one exists,
+would occur in a corresponding orbit. The existence of such an orbit in an
+abstract set shows why symmetry by itself cannot establish critical-line
+membership. Any proof of RH must use further properties of the zeta function
+beyond this orbit structure.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

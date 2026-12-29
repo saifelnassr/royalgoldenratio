@@ -1,59 +1,55 @@
-# royalgoldenratio 🪙
+# RiemannTetradic
 
-**Royal golden ratio 🪙 — Royal harmony 🪞 golden reality.**
+**A formal and expository study of symmetry orbits in the critical strip.**
 
-This repository documents the Core 198 symmetry study and includes a Lean 4
-formalization and an interactive gap explorer.
+This repository examines a limited logical question: what follows from the
+conjugation and functional-equation symmetries of the non-trivial zeros of the
+Riemann zeta function? These symmetries organize zeros into orbits, but orbit
+invariance alone does not imply that a zero lies on the critical line. The
+project presents this limitation as an elementary proposition and a partial
+Lean 4 model.
 
-## Core Standards
-- **Base Ratio (`R1`):** `1.989849`
-- **Extended Ratio (`R2`):** `1.98994096`
-- **Delta (`R2 − R1`):** `+0.00009196`
+## Scope
 
-## Tracked Bodies & Series
-- **Venus (الزهرة):** `1.363297` (Baseline `1.5`, Deviation `−0.136703`)
-- **Earth (الأرض):** `2.069570` (Baseline `2`, Deviation `+0.069570`)
-- **Jupiter (المشتري):** `5.665226` (Baseline `5.5`, Deviation `+0.165226`)
-- **Tracked Series:** `32`, `48`, `131`
+The paper distinguishes two claims:
 
-## Documentation
+1. The standard symmetries imply that a non-trivial zero off the critical line
+   belongs to a four-element orbit, provided its imaginary part is nonzero.
+2. Symmetry by itself does not force an orbit into the critical line.
 
-- [`Core 198 Symmetry revised manuscript.md`](Core%20198%20Symmetry%20revised%20manuscript.md):
-  algebraic derivations and the general reversal-divisibility result.
-- [`proofs/proposition_I_symmetry_closure.tex`](proofs/proposition_I_symmetry_closure.tex):
-  mathematical proposition about symmetry closure.
-- [`Mission`](Mission): bilingual project vision and mission.
+The second claim is a statement about the limits of a symmetry argument. It
+does **not** assert the existence of an off-line zero, and it neither proves
+nor disproves the Riemann Hypothesis. The current Lean files model rational
+coordinates and the associated transformations; they do not formalize the
+zeta function, complex analysis, or a Riemann-Hypothesis criterion.
 
-## Lean 4 Verification
+## Project layout
 
-The repository contains a directly buildable Lean 4 project:
+- `RiemannTetradic/`: Lean definitions for candidate points and symmetry
+  transformations.
+- `RiemannTetradic.lean`: aggregate Lean module.
+- `paper/`: abstract, manuscript, and bibliography.
+- `docs/STATUS.md`: implementation and claim status.
+- `docs/OPEN_PROBLEMS.md`: bounded next formalization questions.
+- `archive/`: prior Core 198 materials, the earlier web pages, and the
+  verification bundle, retained for provenance.
 
-```text
-lakefile.lean
-lean-toolchain
-Core198/GapTheorem.lean
-Core198/ZetaCounterZero.lean
-```
+## Build
 
-Build it locally with [`elan`](https://github.com/leanprover/elan):
+The Lean project uses the toolchain in `lean-toolchain` and has no external
+Lean package dependencies. With Lean 4 and Lake installed, run:
 
-```bash
+```sh
 lake build
 ```
 
-GitHub Actions runs `lake build` on pushes and pull requests.
+## Literature
 
-## Interactive Explorer
+The manuscript situates the symmetry discussion within standard accounts of
+the zeta function and its functional equation, and distinguishes it from
+positivity criteria that are genuinely equivalent to the Riemann Hypothesis.
+Bibliographic records are in [`paper/references.bib`](paper/references.bib).
 
-Open [`web/core198_gap_explorer.html`](web/core198_gap_explorer.html) in a
-browser, or serve the repository locally:
+## Citation
 
-```bash
-python3 -m http.server 8000
-```
-
-Then visit `http://localhost:8000/web/core198_gap_explorer.html`.
-
-## License
-
-This repository is licensed under the [MIT License](LICENSE).
+Citation metadata is provided in [`CITATION.cff`](CITATION.cff).
