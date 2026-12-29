@@ -16,4 +16,11 @@ jobs:
       - name: Install elan & Lean 4
         uses: leanprover/lean-action@v1
         with:
-          lake-build: true
+          auto-config: false
+          use-github-cache: false
+
+      - name: Generate Lake manifest
+        run: lake update
+
+      - name: Build Lean project
+        run: lake build
