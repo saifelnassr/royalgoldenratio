@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر استكشاف الفجوة المستقلة — Core 198</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0A0E1A;
+      --bg-panel: #111827;
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+    }
+    body {
+      background-color: var(--bg-deep);
+      color: #E5E7EB;
+      font-family: 'Cairo', sans-serif;
+    }
+    .font-amiri { font-family: 'Amiri', serif; }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; direction: ltr; display: inline-block; }
+    .gold-border { border: 1px solid rgba(212, 175, 55, 0.28); }
+    .gold-glow { box-shadow: 0 0 24px rgba(212, 175, 55, 0.08); }
+    input[type="range"] {
+      accent-color: #D4AF37;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Header -->
+    <header class="bg-[#111827] gold-border gold-glow rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#D4AF37] uppercase">
+          <span>THE SWORD LAW</span>
+          <span>•</span>
+          <span>CORE 198</span>
+        </div>
+        <h1 class="font-amiri text-2xl sm:text-3xl font-bold text-[#F3E5AB] mt-1">
+          نموذج استكشاف الفجوة المستقلة وحلّها
+        </h1>
+        <p class="text-sm text-gray-400 mt-1">
+          ربط الإغلاق التناظري (<span class="font-mono-num text-[#F3E5AB]">08 + 19 + 80 + 91 = 198</span>) والعلاقة العكسية (<span class="font-mono-num text-[#F3E5AB]">R = 1/a</span>) والعتبات الزاوية ببنية الفجوة الموجبة (<span class="font-mono-num text-[#F3E5AB]">Δ &gt; 0</span>).
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="scanBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-[#D4AF37] to-[#B8860B] text-[#0A0E1A] font-bold text-sm hover:brightness-110 active:scale-95 transition cursor-pointer">
+          تشغيل المسح الذكي للفجوة
+        </button>
+        <button id="resetBtn" class="px-4 py-2.5 rounded-xl bg-[#0A0E1A] gold-border text-[#F3E5AB] font-semibold text-sm hover:bg-amber-500/10 transition cursor-pointer">
+          إعادة ضبط (100 = 00)
+        </button>
+      </div>
+    </header>
+
+    <!-- Status Banner -->
+    <div id="statusBanner" class="rounded-xl px-4 py-3 text-sm font-medium flex items-center justify-between gold-border bg-[#111827]/80">
+      <span id="statusText" class="text-emerald-300">الفجوة المستقلة محققة (Δ &gt; 0): النظام مستقر خارج نقطة الانهيار الصفري.</span>
+      <span id="scanBadge" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-[#F3E5AB] hidden">جاري المسح...</span>
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-[#111827] gold-border rounded-2xl p-4">
+        <div class="text-xs text-gray-400">مقدار الفجوة المستقلة (Δ)</div>
+        <div id="kpiGap" class="font-mono-num text-2xl font-bold text-[#F3E5AB] mt-1">0.4730</div>
+        <div id="kpiGapNote" class="text-xs text-emerald-400 mt-1">موجبة ومستقرة (Δ &gt; 0)</div>
+      </div>
+      <div class="bg-[#111827] gold-border rounded-2xl p-4">
+        <div class="text-xs text-gray-400">الاستجابة العكسية (R = 1/a)</div>
+        <div id="kpiR" class="font-mono-num text-2xl font-bold text-sky-300 mt-1">1.0000</div>
+        <div class="text-xs text-gray-400 mt-1">معامل الشد: <span id="kpiA" class="font-mono-num text-gray-200">1.00</span></div>
+      </div>
+      <div class="bg-[#111827] gold-border rounded-2xl p-4">
+        <div class="text-xs text-gray-400">الطور المعياري (100 = 00)</div>
+        <div id="kpiPhase" class="font-mono-num text-2xl font-bold text-amber-300 mt-1">48</div>
+        <div class="text-xs text-gray-400 mt-1">مجموع الإغلاق: <span id="kpiClosure" class="font-mono-num text-[#F3E5AB]">198</span></div>
+      </div>
+      <div class="bg-[#111827] gold-border rounded-2xl p-4">
+        <div class="text-xs text-gray-400">الإسقاط الفيثاغوري (√2 × 100)</div>
+        <div id="kpiPyth" class="font-mono-num text-2xl font-bold text-purple-300 mt-1">105.09</div>
+        <div class="text-xs text-gray-400 mt-1">القطر المرجعي: <span class="font-mono-num text-gray-300">141.4214</span></div>
+      </div>
+    </section>
+
+    <!-- Main Workspace: Controls + Visuals -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Controls -->
+      <aside class="lg:col-span-4 bg-[#111827] gold-border rounded-2xl p-5 space-y-5">
+        <h2 class="text-base font-bold text-[#F3E5AB] border-b border-amber-500/20 pb-2">
+          متغيرات المنظومة الهندسية
+        </h2>
+
+        <!-- Parameter a -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-sm">
+            <label for="sliderA" class="font-semibold text-gray-200">معامل الشد (a)</label>
+            <span id="valA" class="font-mono-num text-[#F3E5AB] font-bold">1.00</span>
+          </div>
+          <input id="sliderA" type="range" min="0.20" max="3.00" step="0.01" value="1.00" class="w-full cursor-pointer" />
+          <p class="text-xs text-gray-400">يضبط العلاقة العكسية R = 1/a ويمنع التباعد اللانهائي.</p>
+        </div>
+
+        <!-- Parameter theta -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-sm">
+            <label for="sliderTheta" class="font-semibold text-gray-200">زاوية العتبة (θ)</label>
+            <span id="valTheta" class="font-mono-num text-[#F3E5AB] font-bold">48°</span>
+          </div>
+          <input id="sliderTheta" type="range" min="0" max="180" step="1" value="48" class="w-full cursor-pointer" />
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button data-angle="32" class="angle-btn px-2.5 py-1 rounded-lg text-xs font-mono-num bg-[#0A0E1A] gold-border text-gray-200 hover:bg-amber-500/20 cursor-pointer">32°</button>
+            <button data-angle="48" class="angle-btn px-2.5 py-1 rounded-lg text-xs font-mono-num bg-[#0A0E1A] gold-border text-gray-200 hover:bg-amber-500/20 cursor-pointer">48°</button>
+            <button data-angle="96" class="angle-btn px-2.5 py-1 rounded-lg text-xs font-mono-num bg-[#0A0E1A] gold-border text-gray-200 hover:bg-amber-500/20 cursor-pointer">96°</button>
+            <button data-angle="131" class="angle-btn px-2.5 py-1 rounded-lg text-xs font-mono-num bg-[#0A0E1A] gold-border text-gray-200 hover:bg-amber-500/20 cursor-pointer">131°</button>
+            <button data-angle="180" class="angle-btn px-2.5 py-1 rounded-lg text-xs font-mono-num bg-[#0A0E1A] gold-border text-gray-200 hover:bg-amber-500/20 cursor-pointer">180°</button>
+          </div>
+        </div>
+
+        <!-- Symmetry Perturbation -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-sm">
+            <label for="sliderEps" class="font-semibold text-gray-200">إزاحة المجموعة الرباعية (ε)</label>
+            <span id="valEps" class="font-mono-num text-[#F3E5AB] font-bold">0</span>
+          </div>
+          <input id="sliderEps" type="range" min="0" max="15" step="1" value="0" class="w-full cursor-pointer" />
+          <div id="quadDisplay" class="grid grid-cols-4 gap-1.5 text-center font-mono-num text-xs pt-1">
+            <div class="bg-[#0A0E1A] rounded-lg py-1.5 border border-gray-800 text-amber-200">08</div>
+            <div class="bg-[#0A0E1A] rounded-lg py-1.5 border border-gray-800 text-amber-200">19</div>
+            <div class="bg-[#0A0E1A] rounded-lg py-1.5 border border-gray-800 text-amber-200">80</div>
+            <div class="bg-[#0A0E1A] rounded-lg py-1.5 border border-gray-800 text-amber-200">91</div>
+          </div>
+          <p class="text-xs text-gray-400">يحافظ التوازن المتعاكس على ثبات المجموع عند 198.</p>
+        </div>
+
+        <!-- Mathematical Law Summary -->
+        <div class="bg-[#0A0E1A] rounded-xl p-3.5 border border-gray-800 space-y-1.5 text-xs text-gray-300">
+          <div class="font-bold text-[#D4AF37]">معادلة اختبار الفجوة المستقلة:</div>
+          <div class="font-mono-num text-[11px] text-amber-100 leading-relaxed">
+            Δ(a, θ) = |R − a·cos²(θ)| / (1 + R·a) + 0.198·|sin(2θ)|
+          </div>
+          <p class="text-gray-400 leading-relaxed">
+            عندما يبتعد النظام عن نقاط التلاشي التام، تنشأ فجوة طيفية موجبة تمنع انهيار البنية إلى الصفر.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Visuals -->
+      <section class="lg:col-span-8 space-y-6">
+        <!-- Geometric Canvas -->
+        <div class="bg-[#111827] gold-border rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-bold text-[#F3E5AB]">الهندسة الحية لمثلث 198 وحلقة الفجوة</h2>
+            <span class="text-xs text-gray-400">عرض ديناميكي للعتبات الحرجة</span>
+          </div>
+          <div class="w-full bg-[#0A0E1A] rounded-xl border border-gray-800 overflow-hidden">
+            <canvas id="geoCanvas" class="w-full block" height="280"></canvas>
+          </div>
+        </div>
+
+        <!-- Spectral Chart -->
+        <div class="bg-[#111827] gold-border rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-bold text-[#F3E5AB]">منحنى الفجوة الطيفية Δ(θ) عبر الدورة الكاملة</h2>
+            <span id="optimalPointLabel" class="font-mono-num text-xs text-emerald-300">الذروة عند: 45° / 135°</span>
+          </div>
+          <div class="relative h-72">
+            <canvas id="gapChart"></canvas>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Threshold Verification Table -->
+    <section class="bg-[#111827] gold-border rounded-2xl p-5 overflow-x-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+        <h2 class="text-base font-bold text-[#F3E5AB]">جدول التحقق الفوري للعتبات الخمس</h2>
+        <span class="text-xs text-gray-400">اضغط على أي صف للانتقال المباشر إلى زاوية العتبة</span>
+      </div>
+      <table class="w-full text-sm text-right border-collapse">
+        <thead>
+          <tr class="border-b border-amber-500/20 text-[#D4AF37]">
+            <th class="py-2.5 px-3">العتبة (θ)</th>
+            <th class="py-2.5 px-3">الفجوة (Δ)</th>
+            <th class="py-2.5 px-3">الطور (100 = 00)</th>
+            <th class="py-2.5 px-3">الإسقاط الفيثاغوري</th>
+            <th class="py-2.5 px-3">الحالة التحليلية</th>
+          </tr>
+        </thead>
+        <tbody id="thresholdTableBody" class="divide-y divide-gray-800/80"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    const THRESHOLDS = [32, 48, 96, 131, 180];
+    const PYTH_DIAG = Math.SQRT2 * 100; // 141.42135623730951
+
+    const state = {
+      a: 1.00,
+      theta: 48,
+      eps: 0,
+      scanning: false,
+      scanTimer: null
+    };
+
+    const el = {
+      sliderA: document.getElementById('sliderA'),
+      sliderTheta: document.getElementById('sliderTheta'),
+      sliderEps: document.getElementById('sliderEps'),
+      valA: document.getElementById('valA'),
+      valTheta: document.getElementById('valTheta'),
+      valEps: document.getElementById('valEps'),
+      quadDisplay: document.getElementById('quadDisplay'),
+      kpiGap: document.getElementById('kpiGap'),
+      kpiGapNote: document.getElementById('kpiGapNote'),
+      kpiR: document.getElementById('kpiR'),
+      kpiA: document.getElementById('kpiA'),
+      kpiPhase: document.getElementById('kpiPhase'),
+      kpiClosure: document.getElementById('kpiClosure'),
+      kpiPyth: document.getElementById('kpiPyth'),
+      statusText: document.getElementById('statusText'),
+      scanBadge: document.getElementById('scanBadge'),
+      scanBtn: document.getElementById('scanBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      geoCanvas: document.getElementById('geoCanvas'),
+      thresholdTableBody: document.getElementById('thresholdTableBody'),
+      optimalPointLabel: document.getElementById('optimalPointLabel')
+    };
+
+    function computeMetrics(a, thetaDeg, eps) {
+      const R = 1 / a;
+      const rad = (thetaDeg * Math.PI) / 180;
+      const cos2 = Math.pow(Math.cos(rad), 2);
+      const sin2t = Math.abs(Math.sin(2 * rad));
+      const delta = Math.abs(R - a * cos2) / (1 + R * a) + 0.198 * sin2t;
+      const phase = Math.round(a * 100 + thetaDeg) % 100;
+      const pythProj = PYTH_DIAG * Math.sin(rad);
+      const quad = [8 + eps, 19 - eps, 80 + eps, 91 - eps];
+      const closure = quad.reduce((acc, v) => acc + v, 0);
+      return { R, delta, phase, pythProj, quad, closure };
+    }
+
+    // Chart.js initialization
+    const ctxChart = document.getElementById('gapChart').getContext('2d');
+    const gapChart = new Chart(ctxChart, {
+      type: 'line',
+      data: {
+        labels: Array.from({ length: 181 }, (_, i) => i + '°'),
+        datasets: [
+          {
+            label: 'منحنى الفجوة Δ(θ)',
+            data: [],
+            borderColor: '#D4AF37',
+            backgroundColor: 'rgba(212, 175, 55, 0.12)',
+            borderWidth: 2,
+            fill: true,
+            pointRadius: 0,
+            tension: 0.25
+          },
+          {
+            label: 'نقطة التشغيل الحالية',
+            data: [],
+            borderColor: '#34D399',
+            backgroundColor: '#34D399',
+            pointRadius: 6,
+            pointHoverRadius: 8,
+            showLine: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        plugins: {
+          legend: {
+            labels: { color: '#E5E7EB', font: { family: 'Cairo' } }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: '#9CA3AF', maxTicksLimit: 10 },
+            grid: { color: 'rgba(255,255,255,0.05)' }
+          },
+          y: {
+            min: 0,
+            ticks: { color: '#9CA3AF' },
+            grid: { color: 'rgba(255,255,255,0.06)' }
+          }
+        }
+      }
+    });
+
+    function drawGeometry(m) {
+      const canvas = el.geoCanvas;
+      const parentWidth = canvas.parentElement.clientWidth;
+      if (parentWidth > 0) canvas.width = parentWidth;
+      const w = canvas.width;
+      const h = canvas.height;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h - 38;
+      const radius = Math.min(w * 0.38, h - 60);
+
+      // Base line (0° - 180°)
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx - radius, cy);
+      ctx.lineTo(cx + radius, cy);
+      ctx.stroke();
+
+      // Semicircle
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.25)';
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, Math.PI, 0, false);
+      ctx.stroke();
+
+      // Independent Gap Ring around origin
+      const gapRadius = Math.max(8, Math.min(radius * 0.45, m.delta * 60));
+      ctx.fillStyle = m.delta > 0.01 ? 'rgba(52, 211, 153, 0.14)' : 'rgba(248, 113, 113, 0.20)';
+      ctx.strokeStyle = m.delta > 0.01 ? '#34D399' : '#F87171';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, gapRadius, Math.PI, 0, false);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Threshold markers
+      THRESHOLDS.forEach((deg) => {
+        const rad = (deg * Math.PI) / 180;
+        const tx = cx + radius * Math.cos(Math.PI - rad);
+        const ty = cy - radius * Math.sin(rad);
+        ctx.fillStyle = deg === state.theta ? '#34D399' : '#D4AF37';
+        ctx.beginPath();
+        ctx.arc(tx, ty, deg === state.theta ? 5.5 : 3.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#9CA3AF';
+        ctx.font = '11px JetBrains Mono, monospace';
+        ctx.textAlign = 'center';
+        const lx = cx + (radius + 22) * Math.cos(Math.PI - rad);
+        const ly = cy - (radius + 22) * Math.sin(rad) + 4;
+        ctx.fillText(deg + '°', lx, ly);
+      });
+
+      // Active vector & Triangle 198 projection
+      const activeRad = (state.theta * Math.PI) / 180;
+      const vx = cx + radius * Math.cos(Math.PI - activeRad);
+      const vy = cy - radius * Math.sin(activeRad);
+
+      ctx.strokeStyle = '#F3E5AB';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(vx, vy);
+      ctx.lineTo(vx, cy);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Vector tip
+      ctx.fillStyle = '#34D399';
+      ctx.beginPath();
+      ctx.arc(vx, vy, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Labels inside canvas
+      ctx.fillStyle = '#F3E5AB';
+      ctx.font = 'bold 12px Cairo, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('مثلث 198 | Δ = ' + m.delta.toFixed(4), w - 16, 26);
+    }
+
+    function renderTable() {
+      el.thresholdTableBody.innerHTML = '';
+      THRESHOLDS.forEach((deg) => {
+        const m = computeMetrics(state.a, deg, state.eps);
+        const isActive = deg === state.theta;
+        const isCollapsed = m.delta < 0.005;
+        const tr = document.createElement('tr');
+        tr.className = `cursor-pointer transition ${isActive ? 'bg-amber-500/15' : 'hover:bg-white/5'}`;
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-mono-num font-bold text-[#F3E5AB]">${deg}°</td>
+          <td class="py-2.5 px-3 font-mono-num ${isCollapsed ? 'text-rose-400' : 'text-emerald-300'}">${m.delta.toFixed(4)}</td>
+          <td class="py-2.5 px-3 font-mono-num text-amber-200">${String(m.phase).padStart(2, '0')}</td>
+          <td class="py-2.5 px-3 font-mono-num text-purple-300">${m.pythProj.toFixed(2)}</td>
+          <td class="py-2.5 px-3 text-xs">
+            ${isCollapsed
+              ? '<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300">نقطة انطباق / إعادة ضبط</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">فجوة مستقلة موجبة Δ &gt; 0</span>'}
+          </td>
+        `;
+        tr.addEventListener('click', () => {
+          stopScan();
+          state.theta = deg;
+          el.sliderTheta.value = deg;
+          updateAll();
+        });
+        el.thresholdTableBody.appendChild(tr);
+      });
+    }
+
+    function updateAll() {
+      const m = computeMetrics(state.a, state.theta, state.eps);
+
+      // Update inputs & labels
+      el.valA.textContent = state.a.toFixed(2);
+      el.valTheta.textContent = state.theta + '°';
+      el.valEps.textContent = state.eps;
+
+      // Update Quad Display
+      el.quadDisplay.innerHTML = m.quad
+        .map((n) => `<div class="bg-[#0A0E1A] rounded-lg py-1.5 border border-gray-800 text-amber-200">${String(n).padStart(2, '0')}</div>`)
+        .join('');
+
+      // Update KPIs
+      el.kpiGap.textContent = m.delta.toFixed(4);
+      el.kpiR.textContent = m.R.toFixed(4);
+      el.kpiA.textContent = state.a.toFixed(2);
+      el.kpiPhase.textContent = String(m.phase).padStart(2, '0');
+      el.kpiClosure.textContent = m.closure;
+      el.kpiPyth.textContent = m.pythProj.toFixed(2);
+
+      if (m.delta < 0.005) {
+        el.kpiGapNote.textContent = 'تلاشي صفري (بحاجة لإعادة ضبط 100=00)';
+        el.kpiGapNote.className = 'text-xs text-rose-400 mt-1';
+        el.statusText.textContent = 'تنبيه: وصلت المنظومة إلى نقطة انطباق صفري (Δ ≈ 0) — فعّل عتبة زاوية أو عدّل معامل الشد.';
+        el.statusText.className = 'text-rose-300';
+      } else {
+        el.kpiGapNote.textContent = 'موجبة ومستقرة (Δ > 0)';
+        el.kpiGapNote.className = 'text-xs text-emerald-400 mt-1';
+        el.statusText.textContent = 'الفجوة المستقلة محققة (Δ > 0): النظام يحافظ على استقراره التناظري.';
+        el.statusText.className = 'text-emerald-300';
+      }
+
+      // Highlight active angle button
+      document.querySelectorAll('.angle-btn').forEach((btn) => {
+        const ang = Number(btn.getAttribute('data-angle'));
+        if (ang === state.theta) {
+          btn.classList.add('bg-[#D4AF37]', 'text-[#0A0E1A]', 'font-bold');
+          btn.classList.remove('bg-[#0A0E1A]', 'text-gray-200');
+        } else {
+          btn.classList.remove('bg-[#D4AF37]', 'text-[#0A0E1A]', 'font-bold');
+          btn.classList.add('bg-[#0A0E1A]', 'text-gray-200');
+        }
+      });
+
+      // Update Chart
+      const curve = [];
+      let maxDelta = -1;
+      let maxAngle = 0;
+      for (let d = 0; d <= 180; d++) {
+        const val = computeMetrics(state.a, d, state.eps).delta;
+        curve.push(val);
+        if (val > maxDelta) {
+          maxDelta = val;
+          maxAngle = d;
+        }
+      }
+      gapChart.data.datasets[0].data = curve;
+      gapChart.data.datasets[1].data = curve.map((v, idx) => (idx === state.theta ? v : null));
+      gapChart.update();
+      el.optimalPointLabel.textContent = `أقصى فجوة عند: ${maxAngle}° (Δ = ${maxDelta.toFixed(4)})`;
+
+      drawGeometry(m);
+      renderTable();
+    }
+
+    function stopScan() {
+      if (state.scanTimer) {
+        clearInterval(state.scanTimer);
+        state.scanTimer = null;
+      }
+      state.scanning = false;
+      el.scanBadge.classList.add('hidden');
+      el.scanBtn.textContent = 'تشغيل المسح الذكي للفجوة';
+    }
+
+    function startSmartScan() {
+      if (state.scanning) {
+        stopScan();
+        return;
+      }
+      state.scanning = true;
+      el.scanBadge.classList.remove('hidden');
+      el.scanBtn.textContent = 'إيقاف المسح';
+
+      let step = 0;
+      const bestTarget = { a: 0.45, theta: 48, delta: 0 };
+      state.scanTimer = setInterval(() => {
+        step += 1;
+        state.theta = (step * 4) % 181;
+        state.a = Number((0.40 + 0.60 * Math.abs(Math.sin(step * 0.15))).toFixed(2));
+        el.sliderTheta.value = state.theta;
+        el.sliderA.value = state.a;
+
+        const cur = computeMetrics(state.a, state.theta, state.eps).delta;
+        if (cur > bestTarget.delta) {
+          bestTarget.delta = cur;
+          bestTarget.a = state.a;
+          bestTarget.theta = state.theta;
+        }
+        updateAll();
+
+        if (step >= 45) {
+          stopScan();
+          state.a = bestTarget.a;
+          state.theta = 48; // Lock onto Core 198 primary threshold near peak
+          el.sliderA.value = state.a;
+          el.sliderTheta.value = state.theta;
+          updateAll();
+          el.statusText.textContent = `اكتمل المسح الذكي: تم تثبيت الحل المستقر عند a = ${state.a.toFixed(2)} وعتبة ${state.theta}° بفجوة موجبة.`;
+        }
+      }, 65);
+    }
+
+    // Event Listeners
+    el.sliderA.addEventListener('input', (e) => {
+      stopScan();
+      state.a = parseFloat(e.target.value);
+      updateAll();
+    });
+
+    el.sliderTheta.addEventListener('input', (e) => {
+      stopScan();
+      state.theta = parseInt(e.target.value, 10);
+      updateAll();
+    });
+
+    el.sliderEps.addEventListener('input', (e) => {
+      state.eps = parseInt(e.target.value, 10);
+      updateAll();
+    });
+
+    document.querySelectorAll('.angle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopScan();
+        state.theta = parseInt(btn.getAttribute('data-angle'), 10);
+        el.sliderTheta.value = state.theta;
+        updateAll();
+      });
+    });
+
+    el.scanBtn.addEventListener('click', startSmartScan);
+
+    el.resetBtn.addEventListener('click', () => {
+      stopScan();
+      state.a = 1.00;
+      state.theta = 48;
+      state.eps = 0;
+      el.sliderA.value = 1.00;
+      el.sliderTheta.value = 48;
+      el.sliderEps.value = 0;
+      updateAll();
+    });
+
+    window.addEventListener('resize', () => {
+      drawGeometry(computeMetrics(state.a, state.theta, state.eps));
+    });
+
+    window.onload = () => {
+      updateAll();
+    };
+  </script>
+</body>
+</html>
