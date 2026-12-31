@@ -4,10 +4,10 @@
 # Leave the DOI field omitted until Zenodo mints the release DOI.
 
 cff-version: 1.2.0
-message: "If you use this repository or the Core198 GapTheorem Lean 4 module, please cite it using the metadata in this file."
+message: "If you use this repository, please cite it using the metadata in this file."
 type: software
-title: "royalgoldenratio: CORE 198 Formalization and Geometric Documentation"
-abstract: "Open-science repository hosting the Core198 GapTheorem Lean 4 module and reproducible Core 198 symmetry documentation."
+title: "RiemannTetradic: Symmetry Orbits in the Critical Strip"
+abstract: "Expository and partial Lean 4 study of conjugation and functional-equation symmetries of non-trivial zeta zeros, emphasizing that symmetry invariance alone does not imply critical-line membership."
 version: "1.0.0"
 date-released: 2026-12-28
 license: MIT
@@ -20,20 +20,18 @@ authors:
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0008-8701-5198"
 keywords:
-  - "CORE 198"
-  - "Core 198"
-  - "GapTheorem"
-  - "reversal difference"
-  - "digit blocks"
+  - "Riemann zeta function"
+  - "Riemann Hypothesis"
+  - "critical strip"
+  - "symmetry orbits"
+  - "Klein four-group"
   - "Lean 4"
   - "formalization"
-  - "proportional geometry"
-  - "applied mathematics"
   - "open science"
 preferred-citation:
   type: software-code
-  title: "GapTheorem.lean: Lean 4 Module for Core 198 Gap Verification"
-  filename: "Core198/GapTheorem.lean"
+  title: "RiemannTetradic: Lean 4 model of symmetry transformations"
+  filename: "RiemannTetradic.lean"
   version: "1.0.0"
   date-released: 2026-12-28
   license: MIT
@@ -47,12 +45,10 @@ preferred-citation:
       alias: "Abdul-Aziz Saif AlNassr"
       affiliation: "Independent Researcher"
       orcid: "https://orcid.org/0009-0008-8701-5198"
-  abstract: "Lean 4 source module formalizing Core 198 symmetry closure and related gap properties."
+  abstract: "Lean 4 definitions for rational-coordinate models of conjugation and reflection symmetries; this code does not formalize zeta zeros or prove the Riemann Hypothesis."
   keywords:
-    - "CORE 198"
-    - "Core 198"
-    - "symmetry closure"
-    - "gap verification"
+    - "Riemann zeta function"
+    - "symmetry orbit"
+    - "critical strip"
     - "Lean 4"
-    - "proportional geometry"
   notes: "Public citation record aligned with the repository source and release metadata."
