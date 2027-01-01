@@ -1,0 +1,25 @@
+name: Core 198 Lean Verification
+
+on:
+  push:
+    branches: [CORE-198]
+  pull_request:
+    branches: [CORE-198]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core198:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-github-cache: false
+      - name: Check Core 198 module
+        run: lake env lean RiemannTetradic/Core198.lean
