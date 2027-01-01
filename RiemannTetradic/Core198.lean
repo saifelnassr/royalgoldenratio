@@ -1,3 +1,5 @@
+import Lean
+
 /-
   THE SWORD LAW - CORE 198
   Formal verification module for the repository's abstract arithmetic model.
